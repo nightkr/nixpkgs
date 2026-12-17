@@ -23,7 +23,7 @@ lib.makeOverridable (
     package = stdenvNoCC.mkDerivation rec {
       inherit pname version;
 
-      src = fetchurl {
+      src = stdenvNoCC.fetchurlBoot {
         name = "${pname}.${version}.nupkg";
         # There is no need to verify whether both sha256 and hash are
         # valid here, because nuget-to-json does not generate a deps.nix
@@ -32,7 +32,6 @@ lib.makeOverridable (
           url
           sha256
           hash
-          version
           ;
       };
 

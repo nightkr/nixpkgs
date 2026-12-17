@@ -128,7 +128,7 @@ attrs
           cd "$TMPDIR"
 
           NIX_BUILD_SHELL=${lib.escapeShellArg runtimeShell} ${nix}/bin/nix-shell \
-            --pure --keep NUGET_HTTP_CACHE_PATH --run 'source '${lib.escapeShellArg innerScript}' '"''${depsFile@Q}" "${drv}"
+            --pure --keep NUGET_HTTP_CACHE_PATH --keep NETRC --run 'source '${lib.escapeShellArg innerScript}' '"''${depsFile@Q}" "${drv}"
         '';
     };
 }
